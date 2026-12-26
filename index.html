@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8"><meta name="application-version" content="2.9"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>東亞古代木建築GIS資料庫 — V2.9</title>
+<meta charset="utf-8"><meta name="application-version" content="1.0"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>東亞古代木建築GIS資料庫 — V1.0</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{--bg:#f5f7fb;--surface:#fff;--surface2:#f1f4f8;--text:#101828;--muted:#667085;--line:#e2e6ed;--accent:#2563eb;--shadow:0 10px 30px rgba(16,24,40,.09);--radius:12px}
@@ -40,7 +40,7 @@ details{border:1px solid var(--line);border-radius:9px;margin-top:8px;overflow:h
 .resize{position:fixed;top:64px;bottom:0;width:7px;cursor:col-resize;z-index:16}.resize.left{left:calc(var(--filter,310px) - 3px)}.resize.mid{left:calc(var(--filter,310px) + var(--results,450px) - 3px)}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--surface);color:var(--text)}.leaflet-control-zoom a{background:var(--surface)!important;color:var(--text)!important;border-color:var(--line)!important}.leaflet-control-attribution{background:color-mix(in srgb,var(--surface) 80%,transparent)!important;color:var(--muted)}
 
-/* V2.0 — Apple-inspired system typography, restrained hierarchy and rounded surfaces */
+/* Apple-inspired system typography, restrained hierarchy and rounded surfaces */
 :root{--bg:#f5f5f7;--surface:#fff;--surface2:#f2f2f7;--text:#1d1d1f;--muted:#6e6e73;--line:#e5e5ea;--accent:#0071e3;--shadow:0 8px 28px rgba(0,0,0,.07);--radius:16px}
 :root[data-theme=dark]{--bg:#111113;--surface:#1c1c1e;--surface2:#2c2c2e;--text:#f5f5f7;--muted:#a1a1a6;--line:#38383a;--accent:#2997ff;--shadow:0 12px 34px rgba(0,0,0,.32)}
 html,body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI","Noto Sans TC",sans-serif;letter-spacing:-.01em}
@@ -83,7 +83,7 @@ details{border-radius:13px;margin-top:9px}summary{padding:11px 13px;border-radiu
 </head>
 <body>
 <header class="top">
-<div class="brand">東亞古代木建築GIS資料庫<small>GIS + DATABASE EXPLORER · V2.9</small></div>
+<div class="brand">東亞古代木建築GIS資料庫<small>GIS + DATABASE EXPLORER · V1.0</small></div>
 <nav class="nav"><button id="navExplorer" class="active">EXPLORER</button><button id="navData">DATABASE</button></nav>
 <div class="topright"><span id="recordCount"></span><button id="themeBtn" class="theme">☾ Dark</button></div>
 </header>
@@ -156,7 +156,7 @@ details{border-radius:13px;margin-top:9px}summary{padding:11px 13px;border-radiu
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
-const APP_VERSION="V2.9";
+const APP_VERSION="V1.0";
 let DATA=[],EXPLORER=[],filtered=[],gisMap=null,osmLayer=null,googleLayer=null,markerLayer=null,markers=[],markerCache=new Map(),openedId=null,activeMap="osm";
 let buildingNamesEnabled=false,buildingLabelCanvas=null,buildingLabelCtx=null,buildingLabelFrame=0,selectedMapLabelId=null,selectedMapTooltip=null;
 const F={plate:new Set(),country:new Set(),region:new Set(),regime:new Set(),function_main:new Set(),site_function:new Set(),building_role:new Set(),type_main:new Set(),type_sub:new Set(),roof_type:new Set(),material:new Set(),structure:new Set(),scale:new Set()};
@@ -678,7 +678,7 @@ document.addEventListener("mouseup",()=>resizing=null);
 initMap();
 async function boot(){
  try{
-  const r=await fetch("data.json?build=2.9",{cache:"no-store"});if(!r.ok)throw new Error(`HTTP ${r.status} loading data.json`);
+  const r=await fetch("data.json?build=1.0",{cache:"no-store"});if(!r.ok)throw new Error(`HTTP ${r.status} loading data.json`);
   const d=await r.json();if(!Array.isArray(d))throw new Error("data.json is not an array");DATA=d;
   DATA.forEach(x=>{x.dating_assessment=x.raw?.["共存年代"]??null;x.floors=numericValue(x,"floors","樓層數");x.jumps=numericValue(x,"jumps","出跳");x.length=numericValue(x,"length","長");x.height=numericValue(x,"height","高");x._searchText=Object.values(x.raw||{}).join(" ").toLowerCase()});
   EXPLORER=DATA.filter(x=>typeof x.lat==="number"&&isFinite(x.lat)&&typeof x.lon==="number"&&isFinite(x.lon));
