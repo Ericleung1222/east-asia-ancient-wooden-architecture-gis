@@ -2,7 +2,11 @@
 
 一個互動式 GIS 地圖與資料庫瀏覽器，收錄以東亞為主的古代建築紀錄，並兼收其他地區的對照案例。現時資料共 **5,996 條**（2026-12-26 版），其中 4,204 條附有經緯度，可在地圖上定位；有紀年的紀錄年份範圍由公元前 2648 年至公元 1915 年。
 
-**線上 GIS：** https://ericleung1222.github.io/east-asia-ancient-wooden-architecture-gis/
+## 直接開啟
+
+- **▶ 線上 GIS：** https://ericleung1222.github.io/east-asia-ancient-wooden-architecture-gis/
+- **▶ 離線版（手機／平板）：** https://ericleung1222.github.io/east-asia-ancient-wooden-architecture-gis/offline.html
+  - 與線上版相同介面，資料內置（中國／日本／韓國／朝鮮／越南 5,239 條）。第一次開啟後按頂欄「⬇ 離線衛星圖」下載衛星圖磚到裝置（約 100–140MB），之後沒有網絡也可使用；可用瀏覽器「加到主畫面」當 app 開。
 
 ## 功能
 
