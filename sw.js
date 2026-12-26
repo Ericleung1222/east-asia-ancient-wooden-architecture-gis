@@ -1,4 +1,4 @@
-const SHELL = 'gis-shell-v1';
+const SHELL = 'gis-shell-v2';
 const TILES = 'sat-tiles-v1';
 const SHELL_FILES = ['offline.html', 'manifest.webmanifest', 'icon-512.png'];
 
@@ -26,9 +26,28 @@ self.addEventListener('fetch', e => {
     );
     return;
   }
-  if (url.origin === location.origin) {
+  if (url.hostname === 'unpkg.com') {
     e.respondWith(
-      caches.match(e.request, { ignoreSearch: true }).then(hit => hit || fetch(e.request))
+      caches.open(SHELL).then(async cache => {
+        const hit = await cache.match(e.request.url);
+        if (hit) return hit;
+        const res = await fetch(e.request);
+        if (res && (res.ok || res.type === 'opaque')) cache.put(e.request.url, res.clone());
+        return res;
+      })
+    );
+    return;
+  }
+  if (url.origin === location.origin) {
+    // Network first so updates arrive; fall back to cache when offline.
+    e.respondWith(
+      fetch(e.request)
+        .then(res => {
+          const copy = res.clone();
+          caches.open(SHELL).then(c => c.put(e.request, copy));
+          return res;
+        })
+        .catch(() => caches.match(e.request, { ignoreSearch: true }))
     );
   }
 });
