@@ -49,7 +49,13 @@
 | --- | --- |
 | `index.html` | GIS 與資料庫介面（單一檔案，Leaflet 由 CDN 載入） |
 | `data.json` | 全部建築紀錄，介面啟動時載入 |
+| `offline.html` | 離線版（手機用，內置中國／日本／韓國／朝鮮／越南資料） |
+| `sw.js`、`manifest.webmanifest`、`icon-512.png` | 離線版的 service worker 與安裝設定 |
 | `README.md` | 本說明文件 |
+
+## 離線版（手機）
+
+開啟 `offline.html`，第一次連 Wi-Fi 按「篩選」內的「下載離線衛星圖」，會把 Sentinel-2 cloudless 衛星圖磚（中國／日本／韓國／朝鮮／越南範圍，zoom 4–8 全覆蓋、zoom 9–12 建築所在圖磚，共約 8,090 張、約 100–140MB）下載到手機儲存。之後沒有網絡也可開啟使用，並可用瀏覽器「加到主畫面」當 app 開。衛星圖來源：Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2024)。
 
 ## 資料結構
 
